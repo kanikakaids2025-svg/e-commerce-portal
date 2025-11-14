@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopEase - E-Commerce Portal</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f8f8f8;
+    }
+    header {
+      background-color: #333;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      padding: 0;
+      margin: 0;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+    }
+    nav a:hover {
+      background-color: #555;
+      border-radius: 4px;
+    }
+    section {
+      display: none;
+      padding: 2rem;
+    }
+    section.active {
+      display: block;
+    }
+    h2 {
+      color: #333;
+    }
+    .product-list {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .product {
+      background: white;
+      padding: 1rem;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      width: 200px;
+      text-align: center;
+    }
+    .product img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+    form {
+      background: white;
+      padding: 1rem;
+      border-radius: 8px;
+      width: 300px;
+      margin-top: 1rem;
+    }
+    input, textarea, button {
+      width: 100%;
+      padding: 0.5rem;
+      margin: 0.5rem 0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      background-color: #333;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #555;
+    }
+    footer {
+      background-color: #333;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+    .message {
+      color: red;
+      font-weight: bold;
+      margin-top: 0.5rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>ShopEase - E-Commerce Portal</h1>
+    <nav>
+      <ul>
+        <li><a href="#" onclick="showSection('home')">Home</a></li>
+        <li><a href="#" onclick="showSection('products')">Products</a></li>
+        <li><a href="#" onclick="showSection('register')">Register</a></li>
+        <li><a href="#" onclick="showSection('login')">Login</a></li>
+        <li><a href="#" onclick="showSection('about')">About Us</a></li>
+        <li><a href="#" onclick="showSection('contact')">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Home Section -->
+  <section id="home" class="active">
+    <h2>Welcome to ShopEase!</h2>
+    <p>Your one-stop online store for all your needs.</p>
+  </section>
+
+  <!-- Products Section -->
+  <section id="products">
+    <h2>Our Products</h2>
+    <div class="product-list">
+      <div class="product">
+        <img src="https://via.placeholder.com/200x150" alt="Smartphone">
+        <h3>Smartphone X</h3>
+        <p>Price: $499</p>
+        <button>Add to Wishlist</button>
+      </div>
+
+      <div class="product">
+        <img src="https://via.placeholder.com/200x150" alt="Headphones">
+        <h3>Headphones Pro</h3>
+        <p>Price: $199</p>
+        <button>Add to Wishlist</button>
+      </div>
+    </div>
+
+    <h3>Orders List</h3>
+    <ul>
+      <li>Order #1001 — Smartphone X — Delivered</li>
+      <li>Order #1002 — Headphones Pro — In Transit</li>
+    </ul>
+
+    <h3>Customer Reviews</h3>
+    <div>
+      <p>⭐⭐⭐⭐⭐ "Amazing product quality!"</p>
+      <p>⭐⭐⭐ "Good, but delivery was a bit slow."</p>
+    </div>
+
+    <h3>Customer Care & Reporting</h3>
+    <form id="supportForm">
+      <label>Report an Issue:</label>
+      <textarea id="issue" placeholder="Describe your issue..."></textarea>
+      <button type="submit">Submit</button>
+      <p id="supportMessage" class="message"></p>
+    </form>
+  </section>
+
+  <!-- Registration Section -->
+  <section id="register">
+    <h2>User Registration</h2>
+    <form id="registerForm">
+      <input type="text" id="fullname" placeholder="Full Name" required />
+      <input type="email" id="email" placeholder="Email" required />
+      <input type="password" id="password" placeholder="Password" required />
+      <input type="password" id="confirmPassword" placeholder="Confirm Password" required />
+      <button type="submit">Register</button>
+      <p id="registerMessage" class="message"></p>
+    </form>
+  </section>
+
+  <!-- Login Section -->
+  <section id="login">
+    <h2>User Login</h2>
+    <form id="loginForm">
+      <input type="email" id="loginEmail" placeholder="Email" required />
+      <input type="password" id="loginPassword" placeholder="Password" required />
+      <button type="submit">Login</button>
+      <p id="loginMessage" class="message"></p>
+    </form>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <h2>About Us</h2>
+    <p>ShopEase is an innovative e-commerce platform that provides the best products at affordable prices. We value customer satisfaction above all else!</p>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: support@shopease.com</p>
+    <p>Phone: +1 234 567 8900</p>
+    <p>Address: 123 E-Commerce St, Web City</p>
+  </section>
+
+  <footer>
+    <p>© 2025 ShopEase. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Section Navigation
+    function showSection(id) {
+      document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    // Registration Validation
+    document.getElementById("registerForm")?.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById("fullname").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const pass = document.getElementById("password").value;
+      const confirmPass = document.getElementById("confirmPassword").value;
+      const message = document.getElementById("registerMessage");
+
+      if (name.length < 3) {
+        message.textContent = "Name must be at least 3 characters!";
+        return;
+      }
+      if (!email.includes("@")) {
+        message.textContent = "Please enter a valid email address.";
+        return;
+      }
+      if (pass.length < 6) {
+        message.textContent = "Password must be at least 6 characters!";
+        return;
+      }
+      if (pass !== confirmPass) {
+        message.textContent = "Passwords do not match!";
+        return;
+      }
+
+      message.style.color = "green";
+      message.textContent = "Registration successful!";
+    });
+
+    // Login Validation
+    document.getElementById("loginForm")?.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim();
+      const pass = document.getElementById("loginPassword").value;
+      const message = document.getElementById("loginMessage");
+
+      if (!email || !pass) {
+        message.textContent = "All fields are required!";
+        return;
+      }
+
+      message.style.color = "green";
+      message.textContent = "Login successful!";
+    });
+
+    // Support Form
+    document.getElementById("supportForm")?.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const issue = document.getElementById("issue").value.trim();
+      const message = document.getElementById("supportMessage");
+
+      if (issue.length < 10) {
+        message.textContent = "Please describe your issue in detail.";
+        return;
+      }
+
+      message.style.color = "green";
+      message.textContent = "Your issue has been reported. We’ll contact you soon.";
+    });
+  </script>
+
+</body>
+</html>
